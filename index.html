@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopVerse</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html { scroll-behavior: smooth; }
+</style>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow flex justify-between items-center px-8 py-4">
+  <h1 class="text-2xl font-bold text-blue-600">ShopVerse</h1>
+
+  <ul class="flex gap-6 items-center text-gray-700 font-medium">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+
+    <li class="font-bold text-blue-600">
+      🛒 Cart: <span id="cartCount">0</span> | $<span id="totalPrice">0</span>
+    </li>
+
+    <li>
+      <button onclick="checkout()" class="bg-green-600 text-white px-3 py-1 rounded">
+        Checkout
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="text-black text-center py-24 px-4 bg-cover bg-center"
+style="background-image:url('https://img.magnific.com/free-photo/amazed-young-woman-shopaholic-holding-colorful-shopping-bags-look-amused-shop-buying-thi_1258-119761.jpg?semt=ais_hybrid&w=740&q=80');">
+
+    <h2 class="text-4xl font-bold mb-3">Upgrade Your Tech Life</h2>
+    <p class="mb-5">Best gadgets at best prices</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+    class="bg-blue-500 text-white px-6 py-2 rounded">
+      Shop Now
+    </button>
+ 
+
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-16 px-8">
+<h2 class="text-3xl font-bold text-center mb-10">Featured Products</h2>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<!-- PRODUCT 1 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/rog-44174-0-121125102008772.webp" class="rounded mb-3"/>
+  <h3 class="font-bold">Smart Watch</h3>
+  <p>$120</p>
+  <button onclick="addToCart('Smart Watch',120)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+
+<!-- PRODUCT 2 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/71LA6IOePsL.webp" class="rounded mb-3"/>
+  <h3 class="font-bold">Headphones</h3>
+  <p>$80</p>
+  <button onclick="addToCart('Headphones',80)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+
+<!-- PRODUCT 3 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/51aj0bpHWmL._SL500_.jpg" class="rounded mb-3"/>
+  <h3 class="font-bold">Gaming Laptop</h3>
+  <p>$999</p>
+  <button onclick="addToCart('Laptop',999)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+<!-- PRODUCT 4 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/rog-44174-0-121125102008772.webp" class="rounded mb-3"/>
+  <h3 class="font-bold">Smart Watch</h3>
+  <p>$120</p>
+  <button onclick="addToCart('Smart Watch',120)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+
+<!-- PRODUCT 5 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/71LA6IOePsL.webp" class="rounded mb-3"/>
+  <h3 class="font-bold">Headphones</h3>
+  <p>$80</p>
+  <button onclick="addToCart('Headphones',80)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+<!-- PRODUCT 6 -->
+<div class="bg-white p-5 shadow rounded">
+  <img src="/51aj0bpHWmL._SL500_.jpg" class="rounded mb-3"/>
+  <h3 class="font-bold">Gaming Laptop</h3>
+  <p>$999</p>
+  <button onclick="addToCart('Laptop',999)"
+  class="bg-blue-600 text-white w-full mt-3 py-2 rounded">
+  Buy Now
+  </button>
+</div>
+
+</div>
+</section>
+
+<!-- OFFER -->
+<section class="bg-gradient-to-r from-blue-200 to-green-200 text-black text-center py-14">
+  <h2 class="text-3xl font-bold mb-3">Limited Offer</h2>
+
+  <button onclick="grabDeal()" class="bg-blue-500 text-white px-6 py-2 rounded">
+    Grab Deal
+  </button>
+
+  <div id="offerMessage" class="hidden mt-5 text-black">
+    🎉 Coupon Code: SAVE40
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-white text-black py-16 px-4">
+<h2 class="text-3xl font-bold text-center mb-6">Contact Us</h2>
+
+<div class="max-w-xl mx-auto">
+<input id="name" class="w-full border-2 p-2 mb-3 text-black" placeholder="Name">
+<input id="email" class="w-full border-2 p-2 mb-3 text-black" placeholder="Email">
+<textarea id="msg" class="w-full border-2 p-2 mb-3 text-black" placeholder="Message"></textarea>
+
+<button onclick="sendMsg()" class="bg-blue-600 text-white w-full py-2 rounded">
+Send
+</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-5 bg-white">
+© 2026 ShopVerse
+</footer>
+<!-- ✅ CHECKOUT MODAL -->
+<div id="checkoutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white w-[90%] md:w-[500px] p-6 rounded shadow-lg">
+
+    <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
+
+    <div id="orderList" class="mb-4 text-gray-700"></div>
+
+    <p>Total: $<span id="modalTotal"></span></p>
+    <p>Discount (10%): -$<span id="discount"></span></p>
+    <p class="font-bold text-green-600">Final: $<span id="finalTotal"></span></p>
+
+    <button onclick="placeOrder()" class="bg-green-600 text-white w-full mt-4 py-2 rounded">
+      Place Order
+    </button>
+
+    <button onclick="closeModal()" class="mt-2 text-red-500 w-full">
+      Close
+    </button>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+let cartCount = 0;
+let totalPrice = 0;
+let cartItems = [];
+
+function addToCart(name, price){
+  cartCount++;
+  totalPrice += price;
+
+  cartItems.push({name, price});
+
+  document.getElementById("cartCount").innerText = cartCount;
+  document.getElementById("totalPrice").innerText = totalPrice;
+
+  alert(name + " added to cart!");
+}
+
+function checkout(){
+  if(cartCount === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  let listHTML = "";
+  cartItems.forEach(item => {
+    listHTML += `<p>• ${item.name} - $${item.price}</p>`;
+  });
+
+  let discount = totalPrice * 0.10;
+  let final = totalPrice - discount;
+
+  document.getElementById("orderList").innerHTML = listHTML;
+  document.getElementById("modalTotal").innerText = totalPrice;
+  document.getElementById("discount").innerText = discount.toFixed(2);
+  document.getElementById("finalTotal").innerText = final.toFixed(2);
+
+  document.getElementById("checkoutModal").classList.remove("hidden");
+}
+
+function closeModal(){
+  document.getElementById("checkoutModal").classList.add("hidden");
+}
+
+function placeOrder(){
+  alert("Order Placed Successfully!");
+
+  cartCount = 0;
+  totalPrice = 0;
+  cartItems = [];
+
+  document.getElementById("cartCount").innerText = 0;
+  document.getElementById("totalPrice").innerText = 0;
+
+  closeModal();
+}
+
+function grabDeal(){
+  document.getElementById("offerMessage").classList.remove("hidden");
+}
+
+function sendMsg(){
+  let n = document.getElementById("name").value;
+  let e = document.getElementById("email").value;
+  let m = document.getElementById("msg").value;
+
+  if(!n || !e || !m){
+    alert("Fill all fields!");
+    return;
+  }
+
+  alert("Message sent!");
+}
+</script>
+
+</body>
+</html>
